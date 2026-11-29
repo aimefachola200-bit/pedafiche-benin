@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.5
+- Éducation artistique CE2 : réponses attendues des apprenants dans la case « résultat attendu » des 108 fiches.
+- Fiches importées de GESCOL/SCOLARIS 2.9.12.
+
 ## 2.5.4
 - Éducation artistique : 209 nouvelles fiches (CE1 : 160, CI : 27, CM1 : 9, CP : 13) avec leurs résumés ; réponses attendues des apprenants dans la case « résultat attendu ».
 - Fiches importées de GESCOL/SCOLARIS 2.9.10.
