@@ -8,6 +8,7 @@ import unicodedata
 from functools import lru_cache
 
 from . import config
+from .reponses import repartir
 
 COURS = ["MAT", "CI", "CP", "CE1", "CE2", "CM1", "CM2"]
 LIB_COURS = {"MAT": "Maternelle", "CI": "CI", "CP": "CP", "CE1": "CE1", "CE2": "CE2",
@@ -57,6 +58,8 @@ def _nettoyer(f: dict) -> dict:
         elif isinstance(v, list):
             f[k] = [[_LEADER.sub("", c).strip() if isinstance(c, str) else c for c in ligne]
                     if isinstance(ligne, list) else ligne for ligne in v]
+    if isinstance(f.get("deroulement"), list):       # v2.5.6 : réponses des apprenants dans « Résultats attendus », pas dans les consignes
+        f["deroulement"] = repartir(f["deroulement"])
     return f
 
 
@@ -66,7 +69,13 @@ def fiches_du_cours(cours: str) -> tuple:
     if not chemin.exists():
         return ()
     with gzip.open(chemin, "rt", encoding="utf-8") as f:
-        return tuple(sorted((_nettoyer(x) for x in json.load(f)), key=_cle_tri))
+        fiches_ = [_nettoyer(x) for x in json.load(f)]
+    rang = {id(x): i for i, x in enumerate(fiches_)}
+    # v2.5.6 : dans une même situation d'apprentissage, les fiches d'un même recueil restent ensemble et suivent leur numéro de séance
+    # (sans numéro : à la fin, dans l'ordre du recueil) : plus de mélange entre deux recueils
+    return tuple(sorted(fiches_, key=lambda f: (ORDRE_MAT.index(f["matiere"]) if f["matiere"] in ORDRE_MAT else 9, num_unite(f) or 0,
+                                                _entier(f.get("sa")), str(f.get("id") or "").split("-")[0],
+                                                f["seance"] if f.get("seance") else 9999, rang[id(f)])))
 
 
 @lru_cache(maxsize=1)
