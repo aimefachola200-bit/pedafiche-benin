@@ -13,6 +13,7 @@
 <a href="{{ url_for('accueil') }}"{% if ep == 'accueil' %} class="actif"{% endif %}>&#127968; Tableau de bord</a>
 {% if user['role'] == 'enseignant' %}<a href="{{ url_for('ma_classe') }}"{% if ep == 'ma_classe' %} class="actif"{% endif %}>&#127979; Ma classe</a>{% endif %}
 <a href="{{ url_for('calendrier_page') }}"{% if ep == 'calendrier_page' %} class="actif"{% endif %}>&#128197; Calendrier scolaire</a>
+<a href="{{ url_for('secondaire_accueil') }}"{% if ep.startswith('secondaire') %} class="actif"{% endif %}>&#127891; Épreuves du secondaire</a>
 <a href="{{ url_for('annonces') }}"{% if ep == 'annonces' %} class="actif"{% endif %}>&#128226; Annonces{% if non_lues %} ({{ non_lues }}){% endif %}</a>
 {% if menu_classes %}<div class="mgroupe">Mes classes</div>
 {% for c in menu_classes %}<a href="{{ url_for('classe', cid=c['id']) }}"{% if cid == c['id'] and ep == 'classe' %} class="actif"{% endif %}>&#128218; {{ c['nom'] }}</a>

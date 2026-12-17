@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block titre %}Épreuves — {{ cl['libelle'] }}{% endblock %}{% block corps %}<h1>Épreuves — {{ cl['libelle'] }}</h1>
+<div class="barre"><a class="btn sec" href="{{ url_for('secondaire_accueil') }}">&larr; Classes</a></div>
+<form class="barre" method="get"><select name="m" onchange="this.form.submit()"><option value="">Toutes les matières</option>{% for x in mats %}<option {{ 'selected' if x==m }}>{{ x }}</option>{% endfor %}</select>
+<input name="q" value="{{ q }}" placeholder="Rechercher…" type="search"><button class="btn">Filtrer</button></form>
+<div class="petit">{{ total }} épreuve(s)</div>
+{% macro nav() %}{% if pages > 1 %}<div class="barre">{% if p > 1 %}<a class="btn sec" href="{{ url_for('secondaire_classe', code=code, m=m, q=q, p=p-1) }}">&larr; Précédent</a>{% endif %}<span class="petit">Page {{ p }} sur {{ pages }}</span>{% if p < pages %}<a class="btn sec" href="{{ url_for('secondaire_classe', code=code, m=m, q=q, p=p+1) }}">Suivant &rarr;</a>{% endif %}</div>{% endif %}{% endmacro %}
+{{ nav() }}
+{% if lignes %}<table><tr><th>Matière</th><th>Type</th><th>Période</th><th>Série</th><th></th></tr>{% for i, e in lignes %}<tr><td>{{ e.get('matiere','') }}</td><td>{{ e.get('type','') }}</td><td>{{ e.get('periode','') }}</td><td>{{ e.get('serie','') }}</td>
+<td><a class="btn sec" href="{{ url_for('secondaire_epreuve', code=code, i=i, m=m, q=q, p=p) }}">Ouvrir</a></td></tr>{% endfor %}</table>{% else %}<div class="carte">Aucune épreuve pour ce filtre.</div>{% endif %}
+{{ nav() }}{% endblock %}

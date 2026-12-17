@@ -15,6 +15,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from types import SimpleNamespace
 
 from .. import calendrier, config, corpus, db, edt, epreuves, pdf, progression
+from .. import secondaire_banque as SB
 from . import ens, securite
 
 ROLES_GESTION = ("admin", "directeur")
@@ -382,6 +383,40 @@ def create_app() -> Flask:
                                            lignes, [1.1, 2, 2, 2, 2, 2], ctx_pdf(c), 8.5), f"edt_{cid}.pdf")
 
     # ------------------------------------------------------------------ calendrier scolaire
+    # ------------------------------------------------------------------ v2.5.7 : epreuves du secondaire (par classe, pages de 100)
+    @app.route("/secondaire")
+    @connecte
+    def secondaire_accueil():
+        return render_template("secondaire.html", classes=SB.CLASSES, dispo=SB.disponible())
+
+    @app.route("/secondaire/<code>")
+    @connecte
+    def secondaire_classe(code):
+        cl = SB.info(code)
+        if not cl:
+            abort(404)
+        base = SB.liste(code)
+        m, q = request.args.get("m", ""), request.args.get("q", "").strip()
+        lignes = SB.filtrer(base, m, q)
+        pages = max(1, -(-len(lignes) // SB.PAR))
+        try:
+            p = int(request.args.get("p", "1"))
+        except ValueError:
+            p = 1
+        p = min(max(p, 1), pages)
+        return render_template("secondaire_classe.html", cl=cl, code=code, m=m, q=q, mats=SB.matieres(base), total=len(lignes),
+                               p=p, pages=pages, lignes=lignes[(p - 1) * SB.PAR:p * SB.PAR])
+
+    @app.route("/secondaire/<code>/<int:i>")
+    @connecte
+    def secondaire_epreuve(code, i):
+        cl = SB.info(code)
+        base = SB.liste(code) if cl else []
+        if not cl or not 0 <= i < len(base):
+            abort(404)
+        return render_template("secondaire_epreuve.html", cl=cl, code=code, e=base[i], m=request.args.get("m", ""),
+                               q=request.args.get("q", ""), p=request.args.get("p", "1"))
+
     @app.route("/calendrier")
     @connecte
     def calendrier_page():

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titre %}Épreuves du secondaire{% endblock %}{% block corps %}<h1>Épreuves du secondaire</h1>
+<div class="carte"><p>Banque de devoirs et d'épreuves de la 6e à la Terminale, nettoyée (sans noms d'établissements). Choisissez une classe ; les épreuves se chargent à la demande.</p>
+{% if dispo %}<table><tr><th>Classe</th><th>Épreuves</th><th></th></tr>{% for c in classes %}<tr><td>{{ c[1] }}</td><td>{{ c[2] }}</td><td><a class="btn" href="{{ url_for('secondaire_classe', code=c[0]) }}">Ouvrir</a></td></tr>{% endfor %}</table>
+{% else %}<p class="petit">La banque du secondaire n'est pas installée sur cet appareil.</p>{% endif %}
+<p class="petit">Épreuves à valider par le conseiller pédagogique ou le chef de département.</p></div>{% endblock %}
