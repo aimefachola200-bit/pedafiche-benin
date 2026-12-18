@@ -54,3 +54,22 @@ def filtrer(base, matiere="", q=""):
     return [(i, e) for i, e in enumerate(base)
             if (not matiere or e.get("matiere") == matiere)
             and (not nq or nq in _sa(e.get("matiere", "") + " " + e.get("type", "") + " " + e.get("texte", "")))]
+
+
+def _norm(s):
+    return " ".join(unicodedata.normalize("NFKC", str(s or "")).split())
+
+
+def figures_de(e):
+    """v2.5.9 : figures de l'epreuve (dessinees ou copiees du sujet d'origine) : [(fichier, legende)] ; data/secondaire/figures.json."""
+    p = _dossier() / "figures.json"
+    try:
+        regles = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    t = _norm(e.get("texte", ""))
+    res = []
+    for r in regles:
+        if r.get("n") == e.get("niveau") and all(_norm(f) in t for f in r.get("f", [])):
+            res += [(i, r.get("l", "Figure")) for i in r.get("i", []) if (_dossier() / "figures" / i).exists()]
+    return res

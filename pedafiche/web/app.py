@@ -410,6 +410,14 @@ def create_app() -> Flask:
         return render_template("secondaire_classe.html", cl=cl, code=code, m=m, q=q, mats=SB.matieres(base), total=len(lignes),
                                p=p, pages=pages, lignes=lignes[(p - 1) * SB.PAR:p * SB.PAR])
 
+    @app.route("/secondaire/figure/<nom>")
+    @connecte
+    def secondaire_figure(nom):
+        from flask import send_from_directory
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+\.png", nom):
+            abort(404)
+        return send_from_directory(str(SB._dossier() / "figures"), nom, max_age=86400)
+
     @app.route("/secondaire/<code>/<int:i>")
     @connecte
     def secondaire_epreuve(code, i):
@@ -417,7 +425,7 @@ def create_app() -> Flask:
         base = SB.liste(code) if cl else []
         if not cl or not 0 <= i < len(base):
             abort(404)
-        return render_template("secondaire_epreuve.html", cl=cl, code=code, e=base[i], m=request.args.get("m", ""),
+        return render_template("secondaire_epreuve.html", cl=cl, code=code, e=base[i], figs=SB.figures_de(base[i]), m=request.args.get("m", ""),
                                q=request.args.get("q", ""), p=request.args.get("p", "1"))
 
     @app.route("/maj")
