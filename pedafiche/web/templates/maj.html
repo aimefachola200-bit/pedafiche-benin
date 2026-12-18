@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titre %}Mises à jour{% endblock %}{% block corps %}<h1>Mises à jour</h1>
+<div class="carte"><p>Les contenus (épreuves du secondaire, fiches, résumés, programmes) se mettent à jour automatiquement quand une nouvelle version est publiée, sans réinstaller l'application. Les comptes, fiches personnelles et notes ne sont jamais touchés.</p>
+<table><tr><th>Version installée</th><td>{{ e['installee'] }}</td></tr>
+<tr><th>Contenus mis à jour</th><td>{{ e['donnees'] or 'aucun : contenus d\'origine' }}</td></tr>
+<tr><th>Dernière vérification</th><td>{{ verifie or 'jamais' }}</td></tr>
+<tr><th>Dernier résultat</th><td>{{ e['dernier'] or '—' }}</td></tr></table>
+<form method="post" action="{{ url_for('maj_verifier') }}"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn">Vérifier maintenant</button></form>
+{% if resultat %}<p class="flash ok">{{ resultat }}</p>{% endif %}
+<p class="petit">Une mise à jour téléchargée s'applique à la prochaine ouverture de l'application. Nécessite une connexion Internet pour la vérification ; sinon l'application garde ses contenus actuels.</p></div>{% endblock %}

@@ -34,6 +34,7 @@
 {% if user['role'] in ('admin','directeur') %}<div class="mgroupe">Administration</div>
 <a href="{{ url_for('admin') }}"{% if ep == 'admin' %} class="actif"{% endif %}>&#9881; Utilisateurs et classes</a>
 <a href="{{ url_for('journal_audit') }}"{% if ep == 'journal_audit' %} class="actif"{% endif %}>&#128221; Journal d'audit</a>
+<a href="{{ url_for('maj_page') }}"{% if ep == 'maj_page' %} class="actif"{% endif %}>&#128260; Mises à jour</a>
 {% if user['role'] == 'admin' %}<a href="{{ url_for('sauvegarde') }}">&#128190; Sauvegarde</a>{% endif %}{% endif %}
 <div class="mgroupe">Mon compte</div>
 <a href="{{ url_for('mon_compte') }}"{% if ep == 'mon_compte' %} class="actif"{% endif %}>&#128273; Identifiant et mot de passe</a>

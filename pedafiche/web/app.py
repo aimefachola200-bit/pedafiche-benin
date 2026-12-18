@@ -27,6 +27,9 @@ def create_app() -> Flask:
                       SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
                       SESSION_COOKIE_SECURE=os.environ.get("PEDAFICHE_HTTPS") == "1")
     db.init()
+    if os.environ.get("PEDAFICHE_AUTONOME") == "1":        # v2.5.8 : application installee : contenus mis a jour seuls
+        from .. import maj_donnees
+        maj_donnees.lancer(config.DATA)
 
     # ------------------------------------------------------------------ session / sécurité
     @app.before_request
@@ -416,6 +419,28 @@ def create_app() -> Flask:
             abort(404)
         return render_template("secondaire_epreuve.html", cl=cl, code=code, e=base[i], m=request.args.get("m", ""),
                                q=request.args.get("q", ""), p=request.args.get("p", "1"))
+
+    @app.route("/maj")
+    @gestionnaire
+    def maj_page():
+        from .. import maj_donnees
+        e = maj_donnees.etat()
+        v = e.get("verifie")
+        return render_template("maj.html", e=e, verifie=datetime.fromtimestamp(v).strftime("%d/%m/%Y %H:%M") if v else "", resultat=request.args.get("r", ""))
+
+    @app.route("/maj/verifier", methods=["POST"])
+    @gestionnaire
+    def maj_verifier():
+        from .. import maj_donnees
+        try:
+            res = maj_donnees.verifier(config.DATA, attendre=15)
+        except Exception as e:  # noqa: BLE001
+            res = "Impossible de verifier (" + e.__class__.__name__ + ") : connexion Internet necessaire."
+        try:
+            maj_donnees._noter(dernier=str(res)[:200])
+        except Exception:  # noqa: BLE001
+            pass
+        return redirect(url_for("maj_page", r=res))
 
     @app.route("/calendrier")
     @connecte

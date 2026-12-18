@@ -6,7 +6,7 @@ on:
   push:
     tags: ["v*"]
 env:
-  VERSION: "2.5.7"
+  VERSION: "2.5.8"
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -72,8 +72,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: fichiers, merge-multiple: true }
+      - name: Mise a jour automatique des donnees (MAJ-DONNEES.json)
+        run: python3 scripts/fabriquer_maj_donnees.py fichiers
       - name: Noms fixes pour les liens
         run: |
           cd fichiers
