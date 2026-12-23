@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titre %}Mes documents{% endblock %}{% block corps %}<h1>Mes documents : export et import</h1>
+<div class="carte"><h2>Contenu de mon compte</h2><p>{{ nb.classes }} classe(s) · {{ nb.suivi }} séance(s) réalisée(s) · {{ nb.journal }} entrée(s) de cahier journal · {{ nb.plannings }} planning(s) mensuel(s) modifié(s) · {{ nb.fiches }} fiche(s) personnelle(s).</p>
+<p class="petit">Exportez un fichier .pedafiche pour garder une copie de vos documents ou les retrouver sur une autre installation de PédaFiche. Seules vos propres classes sont exportées.</p>
+<p><a class="btn" href="{{ url_for('mes_documents_export') }}">Exporter mes documents (.pedafiche)</a></p></div>
+<div class="carte"><h2>Importer un fichier</h2>
+<form method="post" action="{{ url_for('mes_documents_import') }}" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<input type="file" name="fichier" accept=".pedafiche,.json" required> <button class="btn">Importer</button></form>
+<p class="petit">Les documents sont ajoutés à ceux que vous avez déjà (rien n'est effacé). Les classes du fichier sont retrouvées par leur nom, leur cours et leur année : une classe qui n'est pas la vôtre est ignorée.</p></div>
+{% endblock %}

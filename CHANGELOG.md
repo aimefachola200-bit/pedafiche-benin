@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.10
+- Planning mensuel par classe : jours de classe d'apres le calendrier scolaire, contenu du mois de la planification annuelle (modifiable), semaines du mois, PDF et Word.
+- Mes documents : export et import (fichier .pedafiche) du suivi des fiches, du cahier journal, des emplois du temps, des plannings et de mes fiches.
+
 ## 2.5.5
 - Éducation artistique CE2 : réponses attendues des apprenants dans la case « résultat attendu » des 108 fiches.
 - Fiches importées de GESCOL/SCOLARIS 2.9.12.

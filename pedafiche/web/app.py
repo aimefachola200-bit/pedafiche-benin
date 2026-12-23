@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 from .. import calendrier, config, corpus, db, edt, epreuves, pdf, progression
 from .. import secondaire_banque as SB
-from . import ens, securite
+from . import ens, planning, securite
 
 ROLES_GESTION = ("admin", "directeur")
 
@@ -604,6 +604,7 @@ def create_app() -> Flask:
     H = SimpleNamespace(connecte=connecte, gestionnaire=gestionnaire, classe_ou_403=classe_ou_403, ctx_pdf=ctx_pdf,
                         reponse_pdf=reponse_pdf, fiche_ou_404=fiche_ou_404, audit=audit)
     ens.register(app, H)
+    planning.register(app, H)
     securite.register(app, H)
 
     @app.errorhandler(403)

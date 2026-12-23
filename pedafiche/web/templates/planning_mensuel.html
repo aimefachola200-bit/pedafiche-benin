@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block titre %}Planning mensuel{% endblock %}{% block corps %}<h1>Planning mensuel — {{ c['nom'] }}</h1>{% include "_classe_nav.html" %}
+<form method="get" class="barre"><select name="mois" onchange="this.form.submit()">{% for k, l in mois_liste %}<option value="{{ k }}" {{ 'selected' if k == cle }}>{{ l }}</option>{% endfor %}</select>
+<a class="btn" href="{{ url_for('planning_mensuel_pdf', cid=c['id'], mois=cle) }}" target="_blank">PDF</a>
+<a class="btn sec" href="{{ url_for('planning_mensuel_docx', cid=c['id'], mois=cle) }}">Word</a></form>
+<div class="carte"><b>{{ d.nom }} {{ d.an }}</b> · {{ d.nb_jours }} jour(s) de classe d'après le calendrier scolaire · {{ d.semaines|length }} semaine(s){% if d.hors %}<div class="petit">Hors classe : {{ d.hors|join(' ; ') }}</div>{% endif %}</div>
+<p class="petit">Le contenu du mois vient de la planification annuelle officielle ; adaptez-le à votre progression. Les semaines suivent le calendrier : jours fériés, congés et vacances sont exclus.</p>
+{% if not d.officiel %}<div class="carte">La planification officielle n'est pas fournie pour ce cours ou ce mois.</div>{% endif %}
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<table><tr><th style="width:22%">Matière (planification annuelle)</th><th>Contenu du mois</th></tr>
+{% for m in d.mats %}<tr><td class="c0">{{ m.lib }}{% if m.modifie %}<div class="petit">modifié</div>{% endif %}</td><td><textarea name="t_{{ m.cle }}" rows="3">{{ m.texte }}</textarea>{% if m.nb_fiches %}<div class="petit">{{ m.nb_fiches }} fiche(s) liée(s) : <a href="{{ url_for('fiches', cid=c['id'], matiere=m.cle, mois=d.nom) }}">voir</a></div>{% endif %}</td></tr>{% endfor %}</table>
+<p class="barre"><button class="btn" name="action" value="enregistrer">Enregistrer</button><button class="btn sec" name="action" value="retablir" onclick="return confirm('Rétablir la planification officielle de ce mois ?')">Rétablir l'officiel</button></p></form>
+<h2>Semaine par semaine</h2>
+{% for s in d.semaines %}<div class="carte"><b><a href="{{ url_for('classe', cid=c['id'], jour=s.lundi.isoformat()) }}">Semaine du {{ s.lundi.strftime('%d/%m/%Y') }}</a></b> <span class="petit">· {{ s.nb }} jour(s) de classe</span>
+{% if s.fiches %}<ul>{% for lib, fs in s.fiches.items() %}<li><b>{{ lib }}</b> : {% for f in fs[:6] %}<a href="{{ url_for('fiche', cid=c['id'], fid=f['id']) }}">{{ f['titre'] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% if fs|length > 6 %} … ({{ fs|length }}){% endif %}</li>{% endfor %}</ul>
+{% else %}<div class="petit">Période de révision, d'intégration ou d'évaluation : pas de nouvelle fiche prévue.</div>{% endif %}</div>
+{% else %}<div class="carte">Aucune semaine de classe ce mois-ci (congés, vacances ou jour férié).</div>{% endfor %}{% endblock %}
