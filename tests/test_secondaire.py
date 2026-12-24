@@ -13,7 +13,7 @@ def test_banque_par_classe():
         base = SB.liste(code)
         assert len(base) == nb, code
         total += len(base)
-    assert total == 4343
+    assert total == 4261
     base = SB.liste("3e")
     assert SB.matieres(base)
     assert len(SB.filtrer(base, "", "")) == len(base)

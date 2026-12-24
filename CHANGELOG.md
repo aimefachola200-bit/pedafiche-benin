@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.11
+- Epreuves du college (6e a 3e) reorganisees selon les normes APC : contexte, support (texte), criteres d'evaluation, puis taches et items ; textes remis a leur place ; matieres corrigees ; epreuves incompletes ou melangees retirees de la banque.
+
 ## 2.5.10
 - Planning mensuel par classe : jours de classe d'apres le calendrier scolaire, contenu du mois de la planification annuelle (modifiable), semaines du mois, PDF et Word.
 - Mes documents : export et import (fichier .pedafiche) du suivi des fiches, du cahier journal, des emplois du temps, des plannings et de mes fiches.

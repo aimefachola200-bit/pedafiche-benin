@@ -7,7 +7,7 @@ import unicodedata
 from . import config
 
 PAR = 100
-CLASSES = [("6e", "6e", 380), ("5e", "5e", 512), ("4e", "4e", 828), ("3e", "3e", 917),
+CLASSES = [("6e", "6e", 374), ("5e", "5e", 495), ("4e", "4e", 797), ("3e", "3e", 889),
            ("2nde", "2nde", 535), ("1ere", "1\u00e8re", 646), ("Tle", "Terminale", 525)]
 _CACHE = {}
 _VERROU = threading.Lock()
