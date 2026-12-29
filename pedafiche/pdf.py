@@ -90,10 +90,7 @@ class CanevasPeda(canvas.Canvas):
         self.drawCentredString(w / 2, 9 * mm, f"Page {self._pageNumber} / {total}")
         self.setFillColor(colors.HexColor("#98A2B3"))
         self.setFont("Serif-Italic", 7.5)
-        mention = f"Conception : {config.CONCEPTEUR}"
-        if config.CONCEPTEUR_TEL:
-            mention += f" — {config.CONCEPTEUR_TEL}"
-        self.drawCentredString(w / 2, 5 * mm, mention)
+        # 3101 : plus de nom du concepteur sur les documents
         self.restoreState()
 
 
@@ -102,7 +99,7 @@ def _doc(buf, titulaire: str, paysage=False, marges=(14, 12, 14, 16)):
     taille = landscape(A4) if paysage else A4
     g, h, d, b = [m * mm for m in marges]
     doc = BaseDocTemplate(buf, pagesize=taille, leftMargin=g, topMargin=h, rightMargin=d,
-                          bottomMargin=b + 6 * mm, title="PédaFiche Bénin", author=config.CONCEPTEUR)
+                          bottomMargin=b + 6 * mm, title="PédaFiche Bénin", author="PédaFiche Bénin")
     doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(g, b + 6 * mm, taille[0] - g - d,
                                                               taille[1] - h - b - 6 * mm,
                                                               leftPadding=0, rightPadding=0,

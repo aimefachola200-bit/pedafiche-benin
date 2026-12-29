@@ -34,8 +34,7 @@ def fiche_docx(f: dict, ctx: dict) -> bytes:
     st.font.size = Pt(11)
     sec = d.sections[0]
     sec.header.paragraphs[0].text = f"Enseignant(e) : {ctx.get('filigrane') or ctx.get('enseignant', '')}"
-    sec.footer.paragraphs[0].text = (f"Conception : {config.CONCEPTEUR}"
-                                     + (f" — {config.CONCEPTEUR_TEL}" if config.CONCEPTEUR_TEL else ""))
+    sec.footer.paragraphs[0].text = ""   # 3101 : plus de nom du concepteur
     sec.footer.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
     h = d.add_paragraph()
     h.alignment = WD_ALIGN_PARAGRAPH.CENTER

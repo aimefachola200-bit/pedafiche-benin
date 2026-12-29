@@ -57,7 +57,7 @@ def test_fiche_pdf_filigrane_nom_du_titulaire():
     r = k.get(f"/classe/{cm2}/fiche/{f['id']}.pdf")
     assert r.status_code == 200 and r.data[:4] == b"%PDF"
     t = texte(r.data)
-    assert "Test ADJOVI" in t and "Conception :" in t
+    assert "Test ADJOVI" in t and "Conception :" not in t
     ce1_fiche = corpus.fiches("CE1", "francais")[0]
     assert k.get(f"/classe/{cm2}/fiche/{ce1_fiche['id']}.pdf").status_code == 404   # autre cours
 
@@ -95,6 +95,6 @@ def test_resumes_par_classe_et_pdf():
     assert k.get(f"/classe/{ce1}/resumes").status_code == 403
     r = corpus.resumes("CM2", "maths")[0]
     rep = k.get(f"/classe/{cm2}/resume/{r['id']}.pdf")
-    assert rep.status_code == 200 and "Test ADJOVI" in texte(rep.data) and "Conception :" in texte(rep.data)
+    assert rep.status_code == 200 and "Test ADJOVI" in texte(rep.data) and "Conception :" not in texte(rep.data)
     autre = corpus.resumes("CE1", "maths")[0]
     assert k.get(f"/classe/{cm2}/resume/{autre['id']}").status_code == 404

@@ -57,7 +57,7 @@ def test_pdf_fiche_filigrane_et_concepteur():
     p = pdf.fiche_pdf(f, ctx)
     assert pages(p) <= 2
     t = texte(p)
-    assert "Koffi ADJOVI" in t and "Conception :" in t and "Page 1 / " in t
+    assert "Koffi ADJOVI" in t and "Conception :" not in t and "Page 1 / " in t
 
 
 def test_pdf_epreuves():
